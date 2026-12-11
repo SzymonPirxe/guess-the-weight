@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./game.css">
+  <title>Guess the weight — How much does it weigh?</title>
+</head>
+<body>
+  <header class="topbar"><div class="wrap bar-inner">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i></span>Guess the weight</div>
+    <button class="outline small" id="open-ranking" type="button"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Leaderboard</button>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>How much does it weigh<span>?</span></h1>
+      <p>Take a look at the object. Can you guess its weight more accurately than the AI models?</p>
+    </div>
+    <p id="load-status" role="status">Loading round…</p>
+    <div class="game-grid" id="game" hidden>
+      <section class="object-card" aria-labelledby="object-name">
+        <h2 id="object-name"></h2>
+        <img id="photo" alt="">
+      </section>
+      <section class="panel" id="guess-panel" aria-labelledby="guess-heading">
+        <h2 id="guess-heading">Guess!</h2>
+        <form id="guess-form" novalidate>
+          <div class="amount-row"><input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" maxlength="24" required aria-label="Your estimate in grams" aria-describedby="guess-error">
+            <span class="unit" aria-hidden="true">g</span>
+          </div>
+          <p class="error" id="guess-error" role="alert"></p>
+          <button class="primary" type="submit">Check my guess</button>
+        </form>
+        <div class="how"><span class="target-icon" aria-hidden="true"></span><p>The guess with the lowest percentage error wins.</p></div>
+      </section>
+      <section class="panel result" id="result-panel" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1">Your result</h2>
+        <dl class="result-stats">
+          <div><dt>Round rank</dt><dd><strong id="placement"></strong> <small id="field-size"></small></dd></div>
+          <div><dt>Percentage error</dt><dd id="player-error"></dd></div>
+        </dl>
+        <p id="round-verdict"></p>
+        <div id="meter-slot"></div>
+        <p class="weight-source"><strong>Actual weight <span id="reference"></span>.</strong> <span id="reference-source"></span></p>
+        <table><caption class="sr">Guess comparison</caption><thead><tr><th scope="col">Player / model</th><th scope="col">Guess</th><th scope="col">Error</th></tr></thead><tbody id="comparison"></tbody></table>
+        <p class="note" id="example-note" hidden>The model guesses in this prototype are examples.</p>
+        <button id="join" type="button" class="primary">Join the leaderboard</button>
+        <form id="nickname-form" novalidate hidden>
+          <label for="nickname">Leaderboard nickname</label>
+          <input id="nickname" type="text" autocomplete="nickname" maxlength="24" required>
+          <p class="error" id="save-error" role="alert"></p>
+          <button class="primary" type="submit">Save score</button>
+        </form>
+        <p class="saved" id="saved" role="status" hidden></p>
+        <div class="result-actions">
+          <button class="text-btn" type="button" id="watch-reveal">Replay reveal</button>
+          <button class="text-btn" type="button" id="replay">Play again</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="weight-reveal" aria-labelledby="reveal-heading">
+    <div id="meter-card">
+      <header class="reveal-head">
+        <div>
+          <p id="reveal-object"></p>
+          <h3 id="reveal-heading">Your guess</h3>
+        </div>
+        <button id="reveal-next" type="button" autofocus>Skip animation</button>
+      </header>
+      <canvas id="weight-meter" role="img"></canvas>
+    </div>
+  </dialog>
+  <dialog id="ranking" aria-labelledby="ranking-title">
+    <div class="dialog-head"><h2 id="ranking-title">Leaderboard</h2><button class="close outline" id="close-ranking" type="button" aria-label="Close leaderboard">×</button></div>
+    <p class="dialog-sub">Top 5 for this object, ranked by lowest error</p>
+    <p id="ranking-status" role="status"></p>
+    <table id="ranking-table" hidden><thead><tr><th scope="col">Nickname</th><th scope="col">Guess</th><th scope="col">Error</th></tr></thead><tbody id="rankings"></tbody></table>
+  </dialog>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "id": "artisan-scissors-v2",
+  "name": "Scissors",
+  "photoUrl": "./assets/scissors.png",
+  "photoAlt": "Scissors with black and red handles and steel blades",
+  "referenceGrams": 49.8,
+  "referenceSource": "Weight provided in the Artisan description.",
+  "measurement": {
+    "deviceId": "szymon_nozyczki",
+    "id": "d6ec93b0-915c-42c9-96c8-2962bc6c4869"
+  }
+}
